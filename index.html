@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Kamu ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Tombol Geser */
+#loveBtn {
+    position: absolute;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Pesan */
+#container {
+    display: none;
+    color: white;
+    padding: 20px;
+}
+
+#nama {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+#loveText {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Animasi hati */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* Responsive HP */
+@media (max-width: 600px) {
+    #loveText {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="loveBtn">Klik Aku 💕</button>
+
+<div id="container">
+    <div id="nama"></div>
+    <div id="loveText"></div>
+</div>
+
+<!-- BACKSOUND -->
+<audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* =====================
+   SETTING
+===================== */
+const namaPasangan = "Fara ❤️";
+const teksCinta = "I Love You";
+
+/* =====================
+   TOMBOL GESER
+===================== */
+const btn = document.getElementById("loveBtn");
+btn.addEventListener("mouseover", () => {
+    btn.style.left = Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+});
+
+/* =====================
+   SAAT DIKLIK
+===================== */
+btn.addEventListener("click", () => {
+    btn.style.display = "none";
+    document.getElementById("container").style.display = "block";
+    document.getElementById("nama").innerHTML = `Untuk ${namaPasangan}`;
+
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.7;
+    music.play().catch(err => {
+        console.log("Audio gagal diputar:", err);
+    });
+
+    tulisPerHuruf();
+    setInterval(buatHati, 300);
+});
+
+/* =====================
+   TEKS PER HURUF
+===================== */
+let index = 0;
+function tulisPerHuruf() {
+    if (index < teksCinta.length) {
+        document.getElementById("loveText").innerHTML += teksCinta.charAt(index);
+        index++;
+        setTimeout(tulisPerHuruf, 200);
+    }
+}
+
+/* =====================
+   ANIMASI HATI
+===================== */
+function buatHati() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
